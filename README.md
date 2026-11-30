@@ -14,6 +14,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe pledge_reminders_app.py
 ```
 
+Running `generate_pledge_reminders.py` without arguments also opens the desktop app. For a terminal batch, pass both the donor CSV and destination folder:
+
+```powershell
+.\.venv\Scripts\python.exe generate_pledge_reminders.py "INPUT_CSV\donors.csv" "C:\Users\diego\Downloads"
+```
+
 Drop one donor CSV onto the app or click the drop area to browse. The file check shows its donor count and whether each signature image named in the `Signatory_Signature_Image` column was found. Keep image files beside the CSV or in the app's `docs` folder. The app also needs `docs/Pledge Reminder Blank Template.pdf`. These office assets and donor data are intentionally excluded from this public repository.
 
 ## Build the Windows app

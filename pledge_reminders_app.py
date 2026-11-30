@@ -39,7 +39,7 @@ class ReminderApp:
         root.configure(bg=BG)
 
         self.csv_var = tk.StringVar()
-        self.save_var = tk.StringVar(value=str(Path.home() / "Documents"))
+        self.save_var = tk.StringVar(value=str(Path.home() / "Downloads"))
         self.file_var = tk.StringVar(value="No CSV selected")
         self.details_var = tk.StringVar(value="Choose a donor CSV to check its records and signature images.")
         self.status_var = tk.StringVar(value="Ready to begin")
@@ -263,10 +263,14 @@ class ReminderApp:
             os.startfile(self.last_output)
 
 
+def launch_app():
+    window = TkinterDnD.Tk()
+    ReminderApp(window)
+    window.mainloop()
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "--smoke-test":
         generate_batch(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
-        window = TkinterDnD.Tk()
-        ReminderApp(window)
-        window.mainloop()
+        launch_app()

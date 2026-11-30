@@ -304,11 +304,22 @@ def generate_batch(input_csv: Path, destination: Path) -> Path:
     return output_dir
 
 
-if __name__ == "__main__":
+def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="Generate pledge reminders from a CSV")
-    parser.add_argument("input_csv", type=Path)
-    parser.add_argument("destination", type=Path)
+    parser = argparse.ArgumentParser(description="Open the pledge reminder app, or generate a batch from a CSV")
+    parser.add_argument("input_csv", type=Path, nargs="?", help="donor CSV (omit both paths to open the app)")
+    parser.add_argument("destination", type=Path, nargs="?", help="folder for the generated reminders")
     args = parser.parse_args()
+    if args.input_csv is None and args.destination is None:
+        from pledge_reminders_app import launch_app
+
+        launch_app()
+        return
+    if args.input_csv is None or args.destination is None:
+        parser.error("provide both input_csv and destination, or neither to open the app")
     generate_batch(args.input_csv, args.destination)
+
+
+if __name__ == "__main__":
+    main()

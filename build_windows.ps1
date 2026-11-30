@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $project = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $project
 
