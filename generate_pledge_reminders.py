@@ -243,6 +243,21 @@ def load_rows(input_csv: Path) -> list[dict[str, str]]:
     return rows
 
 
+def reminder_filename(row: dict[str, str], index: int) -> str:
+    """Name an individual PDF from the donor ID and addressee's names."""
+    donor_id = row.get("Donor_ID", "").strip() or f"row_{index}"
+    name = row.get("Addressee_Full_Name", "").strip()
+    name = re.sub(r"^(?:(?:Mr|Mrs|Ms|Dr)\.?(?:\s*&\s*|\s+))+", "", name, flags=re.I)
+    name = re.sub(r"\s+(?:Jr|Sr)\.?$", "", name, flags=re.I)
+    parts = name.split()
+    if len(parts) > 2 and len(parts[-2].rstrip(".")) == 1:
+        parts.pop(-2)
+    name = "_".join(parts) or "Donor"
+    donor_id = re.sub(r"[^\w-]", "", donor_id)
+    name = re.sub(r"[^\w-]", "", name.replace("'", ""))
+    return f"{donor_id}_{name}_Pledge_Reminder.pdf"
+
+
 def generate_batch(input_csv: Path, destination: Path) -> Path:
     input_csv = Path(input_csv).resolve()
     template_path = find_asset(TEMPLATE_PDF)
@@ -277,9 +292,7 @@ def generate_batch(input_csv: Path, destination: Path) -> Path:
         single_writer = PdfWriter()
         single_writer.add_page(front_page)
         single_writer.add_page(back_page)
-        donor_id = row.get("Donor_ID", f"row_{idx}").strip()
-        safe_name = "".join(ch for ch in row.get("Salutation_Name", "Donor") if ch.isalnum())
-        out_single = output_dir / f"{donor_id}_{safe_name}_Pledge_Reminder.pdf"
+        out_single = output_dir / reminder_filename(row, idx)
         with out_single.open("wb") as sf:
             single_writer.write(sf)
 

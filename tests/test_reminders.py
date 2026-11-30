@@ -18,6 +18,7 @@ from generate_pledge_reminders import (
     format_currency,
     generate_batch,
     normalize_row,
+    reminder_filename,
 )
 
 INPUT_CSV = BASE_DIR / "INPUT_CSV" / "NJIT_Pledge_Reminders_Dummy_Data_30_Donors.csv"
@@ -116,12 +117,19 @@ class ReminderChecks(unittest.TestCase):
                 self.assertGreaterEqual(
                     sum(obj.get_object().get("/Subtype") == "/Image" for obj in images.values()), 2
                 )
-                safe_name = "".join(ch for ch in row["Salutation_Name"] if ch.isalnum())
-                individual = PdfReader(
-                    self.output_dir / f"{row['Donor_ID']}_{safe_name}_Pledge_Reminder.pdf"
-                )
+                individual = PdfReader(self.output_dir / reminder_filename(row, index + 1))
                 self.assertEqual(len(individual.pages), 2)
                 self.assertEqual(individual.pages[0].extract_text(), text)
+
+    def test_individual_filename_uses_first_and_last_name(self):
+        self.assertEqual(
+            reminder_filename({"Donor_ID": "21049871", "Addressee_Full_Name": "Ms. Gabriela R. Morales"}, 1),
+            "21049871_Gabriela_Morales_Pledge_Reminder.pdf",
+        )
+        self.assertEqual(
+            reminder_filename({"Donor_ID": "30000002", "Addressee_Full_Name": "Mr. Daniel O'Neal Jr."}, 2),
+            "30000002_Daniel_ONeal_Pledge_Reminder.pdf",
+        )
 
 
 if __name__ == "__main__":
