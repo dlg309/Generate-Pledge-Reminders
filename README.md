@@ -2,7 +2,7 @@
 
 A Windows desktop app that turns a donor CSV into individual two-page pledge reminder PDFs and one merged print batch.
 
-Created by [@dlg309](https://github.com/dlg309).
+Created by Diego Guevara
 
 ## Run locally
 
@@ -14,7 +14,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe pledge_reminders_app.py
 ```
 
-The app needs `docs/Pledge Reminder Blank Template.pdf` and the signature image named in the CSV (for example `docs/alan_kelly_sig.png`). These office assets and donor data are intentionally excluded from this public repository.
+Drop one donor CSV onto the app or click the drop area to browse. The file check shows its donor count and whether each signature image named in the `Signatory_Signature_Image` column was found. Keep image files beside the CSV or in the app's `docs` folder. The app also needs `docs/Pledge Reminder Blank Template.pdf`. These office assets and donor data are intentionally excluded from this public repository.
 
 ## Build the Windows app
 

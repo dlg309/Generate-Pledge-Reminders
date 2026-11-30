@@ -34,7 +34,7 @@ def create_output_directory(destination: Path, reminder_count: int) -> Path:
     """Reserve a new folder for this run without replacing an earlier batch."""
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
-    stem = f"{datetime.now():%Y-%m-%d_%H-%M-%S} Pledge Reminders - {reminder_count} Donors"
+    stem = f"{datetime.now():%m-%d-%y} Pledge Reminders - {reminder_count} Donors"
     for suffix in range(1000):
         folder = destination / (stem if suffix == 0 else f"{stem} ({suffix + 1})")
         try:

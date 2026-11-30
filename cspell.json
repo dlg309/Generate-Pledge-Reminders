@@ -1,0 +1,22 @@
+{
+  "version": "0.2",
+  "words": [
+    "activebackground",
+    "activeforeground",
+    "dndtypes",
+    "highlightbackground",
+    "highlightcolor",
+    "highlightthickness",
+    "ipady",
+    "padx",
+    "pady",
+    "scrollregion",
+    "Segoe",
+    "splitlist",
+    "startfile",
+    "textvariable",
+    "tkinterdnd",
+    "wraplength",
+    "yscrollcommand"
+  ]
+}

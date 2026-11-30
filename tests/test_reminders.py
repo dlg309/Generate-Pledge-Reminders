@@ -44,7 +44,10 @@ class ReminderChecks(unittest.TestCase):
 
     def test_dated_output_folder(self):
         self.assertTrue(self.output_dir.is_dir())
-        self.assertIn("Pledge Reminders - 30 Donors", self.output_dir.name)
+        self.assertEqual(
+            self.output_dir.name,
+            f"{datetime.now():%m-%d-%y} Pledge Reminders - 30 Donors",
+        )
         second = create_output_directory(Path(self.temp.name), 30)
         self.assertNotEqual(second, self.output_dir)
         third = create_output_directory(Path(self.temp.name), 30)
