@@ -279,14 +279,13 @@ def generate_batch(input_csv: Path, destination: Path) -> Path:
     for idx, row in enumerate(rows, start=1):
         # Re-read fresh template pages per donor so overlays never stack onto prior donors.
         fresh_template = PdfReader(template_path)
-        # pypdf 7 requires a page to belong to a writer before merge_page().
+        # Merge into pages owned by the writer.
         front_page = batch_writer.add_page(fresh_template.pages[0])
         back_page = batch_writer.add_page(fresh_template.pages[1])
 
         overlay_pdf = PdfReader(build_front_overlay(row, page_w, page_h, signatures[idx - 1]))
         front_page.merge_page(overlay_pdf.pages[0])
-        # pypdf 7.1.1 leaves a one-shot iterator in the merged clipping path.
-        # Reparse it now so later writes to batch and individual PDFs keep the text visible.
+        # Reparse merged content so later writes to both PDFs keep the text visible.
         front_page.replace_contents(front_page.get_contents())
 
         single_writer = PdfWriter()

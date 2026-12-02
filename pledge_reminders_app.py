@@ -1,7 +1,6 @@
 """Windows desktop front end for pledge reminder generation."""
 
 import os
-import sys
 import threading
 import tkinter as tk
 from pathlib import Path
@@ -270,7 +269,4 @@ def launch_app():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "--smoke-test":
-        generate_batch(Path(sys.argv[2]), Path(sys.argv[3]))
-    else:
-        launch_app()
+    launch_app()
